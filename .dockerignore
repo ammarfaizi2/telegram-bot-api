@@ -1,0 +1,11 @@
+# Keep the build context small. NOTE: the `td/` submodule must be kept.
+.git
+.gitignore
+.gitmodules
+/build
+build/
+**/cmake-build-*/
+.env
+*.log
+.vscode/
+.idea/
