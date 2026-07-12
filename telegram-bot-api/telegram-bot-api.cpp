@@ -492,7 +492,7 @@ int main(int argc, char *argv[]) {
         .release();
   }
 
-  constexpr double WATCHDOG_TIMEOUT = 0.25;
+  constexpr double WATCHDOG_TIMEOUT = 1.0;
   auto watchdog_id = sched.create_actor_unsafe<Watchdog>(SharedData::get_watchdog_scheduler_id(), "Watchdog",
                                                          td::this_thread::get_id(), WATCHDOG_TIMEOUT);
 
@@ -564,7 +564,7 @@ int main(int argc, char *argv[]) {
     if (now >= start_time + 600) {
       auto guard = sched.get_main_guard();
       send_closure(watchdog_id, &Watchdog::kick);
-      next_watchdog_kick_time = now + WATCHDOG_TIMEOUT / 10;
+      next_watchdog_kick_time = now + WATCHDOG_TIMEOUT / 2;
     }
 
     if (!need_dump_statistics.test_and_set() || now > last_dump_time + 300.0) {
