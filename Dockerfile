@@ -26,10 +26,11 @@ COPY CMakeLists.txt ./
 COPY td ./td
 COPY telegram-bot-api ./telegram-bot-api
 
-# Configure + build in Release mode, then install a stripped binary to /out.
-RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+# Configure + build with release optimizations plus debug symbols, then install
+# an unstripped binary to /out (stripping would discard the debug symbols).
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     && cmake --build build --target telegram-bot-api -j"$(nproc)" \
-    && cmake --install build --prefix /out --strip
+    && cmake --install build --prefix /out
 
 ##############################
 # Stage 2: minimal runtime   #
