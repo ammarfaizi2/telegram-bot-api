@@ -498,7 +498,10 @@ int main(int argc, char *argv[]) {
 
   sched.start();
 
-  double next_watchdog_kick_time = start_time;
+  // The watchdog is not kicked until the process has been up for 600 seconds,
+  // so keep its scheduled kick time in the future until then; otherwise the
+  // run_main() timeout below would be negative and busy-spin the main thread.
+  double next_watchdog_kick_time = start_time + 600.0;
   double next_cron_time = start_time;
   double last_dump_time = start_time - 1000.0;
   bool close_flag = false;
